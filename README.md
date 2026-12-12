@@ -1,0 +1,69 @@
+# BayesianWorkflowCmdStanPlutoSupport.jl
+
+Support functions and datasets for the
+[BayesianWorkflowCmdStanPluto.jl](https://github.com/BayesianWorkflowJulia/BayesianWorkflowCmdStanPluto.jl) notebooks,
+which work through *Bayesian Workflow* using Stan (through
+[CmdStan.jl](https://github.com/StanJulia/CmdStan.jl) v7) and Pluto.
+
+Most functions come from
+[StatisticalRethinkingCmdStanPlutoSupport.jl](https://github.com/StatisticalRethinkingJulia/StatisticalRethinkingCmdStanPlutoSupport.jl),
+which took them from StatisticalRethinking.jl and RegressionAndOtherStories.jl.
+Collecting only what the notebooks use in one package keeps their dependency tree small.
+
+## Installation
+
+```julia
+julia> using Pkg
+julia> Pkg.add("BayesianWorkflowCmdStanPlutoSupport")
+```
+
+This package needs Julia 1.11 or later. Sampling also needs a CmdStan installation (≥ 2.40); see the CmdStan.jl README.
+
+## Contents
+
+Always available after `using BayesianWorkflowCmdStanPlutoSupport`:
+
+* Data: `bw_datadir(...)`, the path to the datasets in `data/`.
+* Summaries and intervals: `model_summary`, `hpdi`, `PI`, `estimparam`, `meanlowerupper`.
+* Posterior helpers: `link`, `lin`, `simulate`, `logprob`, `scale!` / `scale_df_cols!`, `sample(df, n)`.
+* Model checking and comparison: `lppd`, `psisloo`, `pk_qualify`, `waic`, `var2`.
+* `logistic` (from StatsFuns) and `default_figure_resolution`.
+* Shared notebook code on top of CmdStan.jl:
+
+  | Function | Does |
+  |---|---|
+  | `posterior_df(fit)` | draws as a DataFrame, one column per variable element, no `chain`/`draw`/`__` columns |
+  | `posterior_df(q)` | the draws of a `quap` result |
+  | `fit_summary(fit, [:a, :b])` | `stansummary` rows for those variables (`:b` selects `b[1]`, `b[2]`, …) |
+  | `summary_value(ms, :a, :mean)` | one statistic for one parameter from a `fit_summary`/`model_summary` table |
+  | `distr(q)` | `Normal` (one parameter) or `MvNormal` from a `quap` result |
+  | `notebook_layout(; left, right)` | the page-width `<style>` cell |
+
+* Re-exported: CmdStan.jl, CSV, DataFrames, Distributions, StatsBase, Statistics, Random, LinearAlgebra,
+  NamedArrays, KernelDensity and LaTeXStrings.
+
+Through a package extension, once Makie (or CairoMakie) is loaded:
+`trankplot`, `plot_chains`, `pairplot`, `plot_model_coef` (also for a vector of `StanResult`s) and `getellipsepoints`.
+
+## Usage
+
+```julia
+using CairoMakie
+using BayesianWorkflowCmdStanPlutoSupport     # also loads CmdStan.jl
+
+m = StanModel("normal", "
+data { int N; vector[N] y; }
+parameters { real mu; real<lower=0> sigma; }
+model {
+    mu ~ normal(0, 10);
+    sigma ~ exponential(1);
+    y ~ normal(mu, sigma);
+}")
+
+fit = stan(m, Sample(); data = (N = 100, y = randn(100) .+ 3))
+fit_summary(fit, [:mu, :sigma])
+
+post = posterior_df(fit)
+hpdi(post.mu)
+trankplot(post, "mu")
+```
