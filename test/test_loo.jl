@@ -40,6 +40,20 @@ end
     @test length(ks) == n
     @test psisloo(collect(ll')')[2] ≈ loos     # also accepts an adjoint
 
+    w, ks2 = psis_weights(ll)
+    @test vec(sum(w; dims = 1)) ≈ ones(n)
+    @test ks2 ≈ ks
+    yrep = mu .+ randn(rng, length(mu), n)
+    exact_pit = [cdf(Normal((sum(y) - yi) / (n - 1), sqrt(1 + 1 / (n - 1))), yi) for yi in y]
+    @test loo_pit(yrep, y, ll) ≈ exact_pit atol = 0.04
+
+    # reweighting a normal(0, 1) sample to normal(0.3, 1)
+    θ = randn(rng, 4000)
+    iw, k = importance_weights(logpdf.(Normal(0.3, 1), θ) .- logpdf.(Normal(), θ))
+    @test sum(iw) ≈ 1
+    @test sum(iw .* θ) ≈ 0.3 atol = 0.06
+    @test k < 0.7
+
     w = waic(ll)
     @test w.WAIC ≈ -2loo atol = 0.1
     @test w.WAIC ≈ -2 * (w.lppd - w.penalty)
@@ -60,4 +74,18 @@ end
     w = waic(ll)
     @test w.WAIC ≈ -2 * (w.lppd - w.penalty)
     @test length(waic(ll; pointwise=true).WAIC) == 20
+end
+
+@testset "pit_ecdf_band" begin
+    z, lo, hi = pit_ecdf_band(50; K = 40)
+    @test length(z) == length(lo) == length(hi) == 40
+    @test all(lo .<= z .<= hi)
+    # about 95% of uniform samples stay inside the whole band
+    rng = Random.Xoshiro(3)
+    inside = map(1:500) do _
+        u = rand(rng, 50)
+        F = [mean(u .<= zi) for zi in z]
+        all(lo .<= F .<= hi)
+    end
+    @test 0.9 < mean(inside) <= 1
 end

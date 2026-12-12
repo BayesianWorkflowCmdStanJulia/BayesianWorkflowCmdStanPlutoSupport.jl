@@ -55,6 +55,7 @@ include("general/scale.jl")
 # Model checking and comparison (from StatisticalRethinking.jl)
 include("loo/lppd.jl")
 include("loo/psis.jl")
+include("loo/pit.jl")
 include("loo/sample_dataframe.jl")
 
 # Shared notebook code on top of CmdStan.jl
