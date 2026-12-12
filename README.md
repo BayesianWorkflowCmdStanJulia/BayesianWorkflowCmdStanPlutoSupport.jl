@@ -1,7 +1,7 @@
 # BayesianWorkflowCmdStanPlutoSupport.jl
 
 Support functions and datasets for the
-[BayesianWorkflowCmdStanPluto.jl](https://github.com/BayesianWorkflowJulia/BayesianWorkflowCmdStanPluto.jl) notebooks,
+[BayesianWorkflowCmdStanPluto.jl](https://github.com/BaysianWorkflowCmdStanJulia/BayesianWorkflowCmdStanPluto.jl) notebooks,
 which work through *Bayesian Workflow* using Stan (through
 [CmdStan.jl](https://github.com/StanJulia/CmdStan.jl) v7) and Pluto.
 
