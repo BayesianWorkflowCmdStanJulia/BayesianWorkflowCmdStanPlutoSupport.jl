@@ -11,6 +11,7 @@
     @test nrow(CSV.read(bw_datadir("kilpisjarvi", "kilpisjarvi-summer-temp.csv"), DataFrame; delim = ';')) == 62
     @test nrow(CSV.read(bw_datadir("z_scores", "osc_replications.csv"), DataFrame)) == 86
     @test nrow(CSV.read(bw_datadir("z_scores", "cochrane_phase3.csv"), DataFrame)) == 178
+    @test nrow(CSV.read(bw_datadir("incentives", "incentives.csv"), DataFrame)) == 101
     @test bw_datadir("x.csv") == joinpath(bw_datadir(), "x.csv")
 end
 
