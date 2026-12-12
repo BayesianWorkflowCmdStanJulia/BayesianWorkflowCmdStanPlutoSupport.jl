@@ -89,3 +89,21 @@ end
     end
     @test 0.9 < mean(inside) <= 1
 end
+
+@testset "loo_compare and stacking_weights" begin
+    rng = Random.Xoshiro(9)
+    a = -1 .+ 0.1 .* randn(rng, 200)
+    b = a .- 0.05 .+ 0.1 .* randn(rng, 200)
+    c = loo_compare(["a" => a, "b" => b])
+    @test c.elpd_diff[1] == 0 && c.se_diff[1] == 0 && ismissing(c.p_better[1])
+    @test c.elpd_diff[2] ≈ sum(b .- a)
+    @test c.se_diff[2] ≈ sqrt(200 * var(b .- a))
+    @test c.p_better[2] < 0.01
+    @test loo_compare(["a" => a, "b" => b]; reference = "b").elpd_diff[1] ≈ sum(a .- b)
+    # identical models share the weight; a dominated model gets none
+    @test stacking_weights(hcat(a, a)) ≈ [0.5, 0.5]
+    @test stacking_weights(hcat(a, a .- 5))[1] > 0.999
+    # each model better on its own half: weight near 1/2 each
+    x = vcat(fill(0.0, 100), fill(-3.0, 100)); y = reverse(x)
+    @test stacking_weights(hcat(x, y)) ≈ [0.5, 0.5] atol = 0.01
+end

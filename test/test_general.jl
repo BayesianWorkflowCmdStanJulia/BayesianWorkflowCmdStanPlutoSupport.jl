@@ -16,6 +16,8 @@
     @test nrow(CSV.read(bw_datadir("arsenic", "wells.csv"), DataFrame)) == 3020
     @test nrow(CSV.read(bw_datadir("nba", "nba2023.csv"), DataFrame)) == 30
     @test size(CSV.read(bw_datadir("sleepstudy", "sleepstudy.csv"), DataFrame)) == (180, 3)
+    @test nrow(CSV.read(bw_datadir("roaches", "roaches.csv"), DataFrame)) == 262
+    @test nrow(CSV.read(bw_datadir("milk", "milk.csv"), DataFrame; delim = ';', missingstring = "NA")) == 29
     @test bw_datadir("x.csv") == joinpath(bw_datadir(), "x.csv")
 end
 

@@ -56,6 +56,7 @@ include("general/scale.jl")
 include("loo/lppd.jl")
 include("loo/psis.jl")
 include("loo/pit.jl")
+include("loo/compare.jl")
 include("loo/sample_dataframe.jl")
 
 # Shared notebook code on top of CmdStan.jl

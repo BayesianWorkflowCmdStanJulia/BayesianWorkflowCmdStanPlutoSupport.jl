@@ -15,3 +15,5 @@ Read them with `CSV.read(bw_datadir("bioassay", "bioassay.csv"), DataFrame)`.
 * `arsenic/wells.csv`: the Bangladesh arsenic wells survey (3020 households), from `misc/chapter_08/section_08_04` of the book.
 * `nba/nba2023.csv`: NBA team results as of 27 December 2023 with preseason and December over/under win totals and schedule strength, converted from `exercises/chapter_08/nba2023.txt` of the book (see the README there for the sources).
 * `sleepstudy/sleepstudy.csv`: reaction times in a sleep deprivation study (Belenky et al. 2003), 18 subjects over 10 days; the `sleepstudy` data of R's lme4 package, exported from MixedModels.jl (`MixedModels.dataset(:sleepstudy)`). Columns subj, days, reaction.
+* `roaches/roaches.csv`: the roaches pest management experiment (Gelman and Hill 2007, Section 8.3), 262 apartments; the `roaches` data of R's rstanarm package, as in the ROS-Examples repository. Columns y, roach1, treatment, senior, exposure2.
+* `milk/milk.csv`: primate milk composition (McElreath, Statistical Rethinking), 29 species; from StatisticalRethinkingCmdStanPlutoSupport.jl. Semicolon-delimited.
