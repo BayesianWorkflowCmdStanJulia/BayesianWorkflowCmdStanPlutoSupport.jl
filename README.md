@@ -26,7 +26,8 @@ Always available after `using BayesianWorkflowCmdStanPlutoSupport`:
 * Data: `bw_datadir(...)`, the path to the datasets in `data/`, one folder per case study of the book (`bioassay/bioassay.csv`, `multiple_choice/final_exam_responses.csv`, …).
 * Summaries and intervals: `model_summary`, `hpdi`, `PI`, `estimparam`, `meanlowerupper`.
 * Posterior helpers: `link`, `lin`, `simulate`, `logprob`, `scale!` / `scale_df_cols!`, `sample(df, n)`.
-* Model checking and comparison: `lppd`, `psisloo`, `pk_qualify`, `waic`, `var2`.
+* Model checking and comparison: `lppd`, `psisloo`, `pk_qualify`, `waic`, `var2`, `psis_weights`, `loo_pit`, `importance_weights`, `pit_ecdf_band`, `loo_compare`, `stacking_weights`.
+* Convergence diagnostics (as in the R package `posterior`): `draws_matrix`, `rhat`, `rhat_basic`, `ess_bulk`, `ess_tail`, `ess_mean`, `ess_quantile`, `mcse_mean`, `mcse_quantile`, `draws_summary`.
 * `logistic` (from StatsFuns) and `default_figure_resolution`.
 * Shared notebook code on top of CmdStan.jl:
 
