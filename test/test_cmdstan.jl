@@ -22,6 +22,12 @@
         @test fs.name == ["mu", "b[1]", "b[2]"]
         @test nrow(fit_summary(fit)) > 4
 
+        @test stanc_warnings(m) == ""
+        w = stanc_warnings("data { int N; vector[N] y; } parameters { real mu; } model { y ~ normal(mu, 1); }")
+        @test occursin("mu has no priors", w)
+        @test stanc_warnings("parameters { real mu; } model { mu ~ normal(0, 1); }"; pedantic = false) == ""
+        @test_throws ErrorException stanc_warnings("parameters { real mu } model { }")
+
         q = quap(m; data, init = (mu = 3.0, sigma = 1.0, b = [0.0, 0.0]), seed = 1)
         @test distr(q) isa MvNormal && length(distr(q)) == 4
         @test names(posterior_df(q)) == ["mu", "sigma", "b.1", "b.2"]

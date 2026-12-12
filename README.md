@@ -23,7 +23,7 @@ This package needs Julia 1.11 or later. Sampling also needs a CmdStan installati
 
 Always available after `using BayesianWorkflowCmdStanPlutoSupport`:
 
-* Data: `bw_datadir(...)`, the path to the datasets in `data/`.
+* Data: `bw_datadir(...)`, the path to the datasets in `data/`, one folder per case study of the book (`bioassay/bioassay.csv`).
 * Summaries and intervals: `model_summary`, `hpdi`, `PI`, `estimparam`, `meanlowerupper`.
 * Posterior helpers: `link`, `lin`, `simulate`, `logprob`, `scale!` / `scale_df_cols!`, `sample(df, n)`.
 * Model checking and comparison: `lppd`, `psisloo`, `pk_qualify`, `waic`, `var2`.
@@ -37,6 +37,7 @@ Always available after `using BayesianWorkflowCmdStanPlutoSupport`:
   | `fit_summary(fit, [:a, :b])` | `stansummary` rows for those variables (`:b` selects `b[1]`, `b[2]`, …) |
   | `summary_value(ms, :a, :mean)` | one statistic for one parameter from a `fit_summary`/`model_summary` table |
   | `distr(q)` | `Normal` (one parameter) or `MvNormal` from a `quap` result |
+  | `stanc_warnings(m)` | stanc's warnings for a model in pedantic mode (CmdStan.jl does not show them) |
   | `notebook_layout(; left, right)` | the page-width `<style>` cell |
 
 * Re-exported: CmdStan.jl, CSV, DataFrames, Distributions, StatsBase, Statistics, Random, LinearAlgebra,

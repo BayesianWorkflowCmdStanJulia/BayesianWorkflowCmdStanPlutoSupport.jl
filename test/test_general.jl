@@ -1,5 +1,8 @@
 @testset "bw_datadir" begin
     @test isdir(bw_datadir())
+    bioassay = CSV.read(bw_datadir("bioassay", "bioassay.csv"), DataFrame)
+    @test names(bioassay) == ["dose", "batch_size", "deaths"]
+    @test bioassay.deaths == [0, 1, 3, 5]
     @test bw_datadir("x.csv") == joinpath(bw_datadir(), "x.csv")
 end
 

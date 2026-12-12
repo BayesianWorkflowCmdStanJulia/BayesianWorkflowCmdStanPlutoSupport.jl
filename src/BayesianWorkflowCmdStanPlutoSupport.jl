@@ -59,6 +59,7 @@ include("loo/sample_dataframe.jl")
 
 # Shared notebook code on top of CmdStan.jl
 include("stan/results.jl")
+include("stan/stanc.jl")
 include("notebook/layout.jl")
 
 # Internal utilities for the plotting extension
@@ -76,6 +77,7 @@ export
     posterior_df,
     fit_summary,
     summary_value,
+    stanc_warnings,
     distr,
     notebook_layout
 
