@@ -19,6 +19,10 @@ using CairoMakie
     @test s[1].a.lower < s[1].a.mean < s[1].a.upper
     s, f = plot_model_coef("m" => df, [:a])
     @test f isa Figure
+
+    sbc = DataFrame(variable = repeat(["a", "b"]; inner = 200), rank = rand(0:99, 400))
+    @test sbc_plot(sbc; M = 99) isa Figure
+    @test sbc_plot(sbc; M = 99, kind = :hist) isa Figure
 end
 
 @testset "plot_model_coef with a long model name" begin

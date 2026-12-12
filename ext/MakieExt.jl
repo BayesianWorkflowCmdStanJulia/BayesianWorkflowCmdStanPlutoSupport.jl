@@ -1,7 +1,7 @@
 module MakieExt
 
 using BayesianWorkflowCmdStanPlutoSupport
-import BayesianWorkflowCmdStanPlutoSupport: plot_model_coef, trankplot, plot_chains, pairplot,
+import BayesianWorkflowCmdStanPlutoSupport: plot_model_coef, trankplot, plot_chains, pairplot, sbc_plot,
     getellipsepoints, _getellipsepoints
 using BayesianWorkflowCmdStanPlutoSupport.CategoricalArrays: categorical, cut, levelcode
 using Makie
@@ -212,6 +212,35 @@ function BayesianWorkflowCmdStanPlutoSupport.pairplot(df; stride=1, colormap=:th
     end
 end
 
+function sbc_plot(sbc::DataFrame; M::Integer=100, kind::Symbol=:ecdf_diff, prob::Real=0.95,
+        bins::Integer=20, ncols::Integer=3, size=nothing, title="")
+    vars = unique(sbc.variable)
+    nr = cld(length(vars), ncols)
+    f = Figure(; size=something(size, (330 * min(ncols, length(vars)), 260 * nr + (title == "" ? 0 : 30))))
+    title == "" || Label(f[0, 1:min(ncols, length(vars))], title; fontsize=16)
+    for (i, v) in enumerate(vars)
+        r = sbc.rank[sbc.variable .== v]
+        S = length(r)
+        ax = Axis(f[cld(i, ncols), mod1(i, ncols)]; title=string(v),
+            xlabel=kind == :hist ? "rank" : "fractional rank", ylabel=kind == :hist ? "count" : "ECDF − uniform")
+        if kind == :hist
+            edges = range(-0.5, M + 0.5; length=bins + 1)
+            p = (edges[2] - edges[1]) / (M + 1)
+            d = Binomial(S, p)
+            band!(ax, [edges[1], edges[end]], fill(quantile(d, 0.025), 2), fill(quantile(d, 0.975), 2);
+                color=(:steelblue, 0.25))
+            hlines!(ax, S * p; color=(:steelblue, 0.8))
+            hist!(ax, r; bins=collect(edges), color=(:grey30, 0.8), strokewidth=0.5, strokecolor=:white)
+        else
+            z, lo, hi = sbc_ecdf_band(S, M; prob)
+            sr = sort(r)
+            ecdf = [searchsortedfirst(sr, i) - 1 for i in 1:M] ./ S
+            band!(ax, z, lo .- z, hi .- z; color=(:steelblue, 0.25))
+            hlines!(ax, 0; color=(:grey, 0.6))
+            lines!(ax, z, ecdf .- z; color=:black, linewidth=1.5)
+        end
+    end
+    f
 end
 
-
+end

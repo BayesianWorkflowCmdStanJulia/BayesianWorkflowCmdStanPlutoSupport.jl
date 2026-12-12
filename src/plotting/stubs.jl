@@ -104,6 +104,18 @@ function pairplot() end
 
 
 """
+    sbc_plot(sbc; M = 100, kind = :ecdf_diff, prob = 0.95, bins = 20, ncols = 3, size = nothing)
+
+SBC plot of the ranks in `sbc`, a DataFrame with columns `variable` and `rank`
+(as returned by `sbc_run`), one panel per variable (Figures 14.3 and 14.4 of the book).
+`kind = :hist` gives rank histograms with the approximate 95% range of a bin count for
+uniform ranks; `kind = :ecdf_diff` gives the ECDF of the ranks minus the uniform
+CDF with a simultaneous `prob` band. Ranks are in `0:M`. Needs a Makie backend.
+"""
+function sbc_plot() end
+
+
+"""
 # getellipsepoints
 
 Plot confidence intervals of a covariance matrix.
@@ -123,5 +135,6 @@ export
     trankplot,
     plot_chains,
     pairplot,
+    sbc_plot,
     getellipsepoints,
     _getellipsepoints

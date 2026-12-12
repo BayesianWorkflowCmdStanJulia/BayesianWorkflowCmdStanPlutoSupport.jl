@@ -61,6 +61,7 @@ include("loo/sample_dataframe.jl")
 
 # Convergence diagnostics, ESS and MCSE (posterior package)
 include("diagnostics/posterior.jl")
+include("diagnostics/sbc.jl")
 
 # Shared notebook code on top of CmdStan.jl
 include("stan/results.jl")
