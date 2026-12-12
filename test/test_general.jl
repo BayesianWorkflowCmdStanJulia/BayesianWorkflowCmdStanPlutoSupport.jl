@@ -3,6 +3,10 @@
     bioassay = CSV.read(bw_datadir("bioassay", "bioassay.csv"), DataFrame)
     @test names(bioassay) == ["dose", "batch_size", "deaths"]
     @test bioassay.deaths == [0, 1, 3, 5]
+    responses = CSV.read(bw_datadir("multiple_choice", "final_exam_responses.csv"), DataFrame)
+    answers = CSV.read(bw_datadir("multiple_choice", "final_exam_answers.csv"), DataFrame)
+    @test size(responses) == (32, 24)
+    @test size(answers) == (1, 24)
     @test bw_datadir("x.csv") == joinpath(bw_datadir(), "x.csv")
 end
 
