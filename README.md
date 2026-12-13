@@ -1,5 +1,7 @@
 # BayesianWorkflowCmdStanPlutoSupport.jl
 
+[![CI](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflowCmdStanPlutoSupport.jl/actions/workflows/CI.yml/badge.svg)](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflowCmdStanPlutoSupport.jl/actions/workflows/CI.yml)
+
 Support functions and datasets for the
 [BayesianWorkflowCmdStanPluto.jl](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflowCmdStanPluto.jl) notebooks,
 which work through *Bayesian Workflow* using Stan (through
@@ -70,3 +72,9 @@ post = posterior_df(fit)
 hpdi(post.mu)
 trankplot(post, "mu")
 ```
+
+## Issues, comments and questions
+
+Please file issues, comments and questions
+[here](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflowCmdStanPlutoSupport.jl/issues).
+Pull requests are also welcome.
