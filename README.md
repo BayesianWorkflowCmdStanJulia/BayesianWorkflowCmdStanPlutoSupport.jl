@@ -27,7 +27,8 @@ Always available after `using BayesianWorkflowCmdStanPlutoSupport`:
 * Summaries and intervals: `model_summary`, `hpdi`, `PI`, `estimparam`, `meanlowerupper`.
 * Posterior helpers: `link`, `lin`, `simulate`, `logprob`, `scale!` / `scale_df_cols!`, `sample(df, n)`.
 * Model checking and comparison: `lppd`, `psisloo`, `pk_qualify`, `waic`, `var2`, `psis_weights`, `loo_pit`, `importance_weights`, `pit_ecdf_band`, `loo_compare`, `stacking_weights`.
-* Convergence diagnostics (as in the R package `posterior`): `draws_matrix`, `rhat`, `rhat_basic`, `ess_bulk`, `ess_tail`, `ess_mean`, `ess_quantile`, `mcse_mean`, `mcse_quantile`, `draws_summary`.
+* Convergence diagnostics (as in the R package `posterior`): `draws_matrix`, `rank_normalize`, `rhat`, `rhat_basic`, `ess_bulk`, `ess_tail`, `ess_basic`, `ess_mean`, `ess_quantile`, `mcse_mean`, `mcse_quantile`, `draws_summary`.
+* Simulation-based calibration checking: `sbc_run(model, generate, S; vars, M, ntasks, ...)` fits simulated datasets and collects the ranks of the true values (`sbc_rank`), `sbc_gamma` / `sbc_gamma_threshold` test their uniformity, and `sbc_ecdf_band` gives the simultaneous band of the ECDF difference plot.
 * `logistic` (from StatsFuns) and `default_figure_resolution`.
 * Shared notebook code on top of CmdStan.jl:
 
@@ -45,7 +46,7 @@ Always available after `using BayesianWorkflowCmdStanPlutoSupport`:
   NamedArrays, KernelDensity and LaTeXStrings.
 
 Through a package extension, once Makie (or CairoMakie) is loaded:
-`trankplot`, `plot_chains`, `pairplot`, `plot_model_coef` (also for a vector of `StanResult`s) and `getellipsepoints`.
+`trankplot`, `plot_chains`, `pairplot`, `plot_model_coef` (also for a vector of `StanResult`s), `sbc_plot` (rank histograms or ECDF differences of an `sbc_run` result) and `getellipsepoints`.
 
 ## Usage
 

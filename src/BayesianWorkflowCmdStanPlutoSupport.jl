@@ -6,7 +6,8 @@ Support functions and datasets for the BayesianWorkflowCmdStanPluto notebooks
 
 It re-exports CmdStan.jl and adds the code the notebooks share on top of it
 (`posterior_df`, `fit_summary`, `distr`, `notebook_layout`), interval and
-summary helpers, and PSIS-LOO / WAIC. Plotting functions live in a package
+summary helpers, PSIS-LOO / WAIC, convergence diagnostics and simulation-based
+calibration checking. Plotting functions live in a package
 extension and become available once Makie or CairoMakie is loaded.
 """
 module BayesianWorkflowCmdStanPlutoSupport
