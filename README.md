@@ -12,6 +12,8 @@ Most functions come from
 which took them from StatisticalRethinking.jl and RegressionAndOtherStories.jl.
 Collecting only what the notebooks use in one package keeps their dependency tree small.
 
+The overview of all Bayesian Workflow projects is in [BayesianWorkflow.jl](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflow.jl).
+
 ## Installation
 
 ```julia
