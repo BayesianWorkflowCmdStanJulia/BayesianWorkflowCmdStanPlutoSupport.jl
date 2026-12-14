@@ -6,15 +6,14 @@
 
 """
     draws_matrix(fit::StanResult, name) -> Matrix{Float64}
+    draws_matrix(x::AbstractMatrix) / draws_matrix(x::AbstractVector)
 
 The draws of variable element `name` (e.g. `"beta"` or `"theta.1"`, as in
-`posterior_df`) as an iterations × chains matrix.
+`posterior_df`) as an iterations × chains matrix; the `StanResult` method needs
+CmdStan.jl (`using CmdStan`). A matrix is taken as iterations × chains, a vector
+as one chain.
 """
-function draws_matrix(fit::StanResult, name)
-    df = DataFrame(fit)
-    chains = sort(unique(df.chain))
-    reduce(hcat, [Float64.(df[df.chain .== c, string(name)]) for c in chains])
-end
+function draws_matrix end
 
 draws_matrix(x::AbstractMatrix) = Float64.(x)
 draws_matrix(x::AbstractVector) = reshape(Float64.(x), :, 1)

@@ -1,4 +1,5 @@
 @testset "CmdStan.jl helpers" begin
+    @test Base.get_extension(BayesianWorkflowCmdStanPlutoSupport, :CmdStanExt) !== nothing
     @test notebook_layout() isa HTML
     @test occursin("38%", repr("text/html", notebook_layout(right = "max(200px, 38%)")))
 
@@ -37,6 +38,13 @@
              model { W ~ binomial(W + L, p); }"); data = (W = 6, L = 3), init = (p = 0.5,))
         @test distr(q1) isa Normal
         @test mean(distr(q1)) ≈ 2 / 3 atol = 0.01
+
+        dm = draws_matrix(fit, "mu")
+        @test size(dm) == (1000, 4) && dm[:, 1] == post.mu[1:1000]
+
+        sbc = sbc_run(m, rng -> ((mu = 3.0, sigma = 1.0), (N = 20, y = 3 .+ randn(rng, 20))), 3;
+            vars = ["mu", "sigma"], M = 50, sampler = Sample(num_samples = 250))
+        @test nrow(sbc) == 6 && all(0 .<= sbc.rank .<= 50)
 
         s, f = plot_model_coef([fit, fit], [:mu, :sigma])
         @test f isa Figure

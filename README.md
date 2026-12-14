@@ -30,31 +30,32 @@ Always available after `using BayesianWorkflowCmdStanPlutoSupport`:
 * Posterior helpers: `link`, `lin`, `simulate`, `logprob`, `scale!` / `scale_df_cols!`, `sample(df, n)`.
 * Model checking and comparison: `lppd`, `psisloo`, `pk_qualify`, `waic`, `var2`, `psis_weights`, `loo_pit`, `importance_weights`, `pit_ecdf_band`, `loo_compare`, `stacking_weights`.
 * Convergence diagnostics (as in the R package `posterior`): `draws_matrix`, `rank_normalize`, `rhat`, `rhat_basic`, `ess_bulk`, `ess_tail`, `ess_basic`, `ess_mean`, `ess_quantile`, `mcse_mean`, `mcse_quantile`, `draws_summary`.
-* Simulation-based calibration checking: `sbc_run(model, generate, S; vars, M, ntasks, ...)` fits simulated datasets and collects the ranks of the true values (`sbc_rank`), `sbc_gamma` / `sbc_gamma_threshold` test their uniformity, and `sbc_ecdf_band` gives the simultaneous band of the ECDF difference plot.
-* `logistic` (from StatsFuns) and `default_figure_resolution`.
-* Shared notebook code on top of CmdStan.jl:
+* Simulation-based calibration checking: `sbc_rank` gives the rank of a true value among the draws, `sbc_gamma` / `sbc_gamma_threshold` test their uniformity, and `sbc_ecdf_band` gives the simultaneous band of the ECDF difference plot.
+* `logistic` (from StatsFuns), `default_figure_resolution`, `notebook_layout(; left, right)` (the page-width `<style>` cell) and `summary_value(ms, :a, :mean)` (one statistic for one parameter from a `fit_summary`/`model_summary` table).
+* Re-exported: CSV, DataFrames, Distributions, StatsBase, Statistics, Random, LinearAlgebra,
+  NamedArrays, KernelDensity and LaTeXStrings.
+
+Through the package extension `CmdStanExt`, once CmdStan.jl is loaded (`using CmdStan`; since v0.2.0 this package no longer loads it):
 
   | Function | Does |
   |---|---|
   | `posterior_df(fit)` | draws as a DataFrame, one column per variable element, no `chain`/`draw`/`__` columns |
   | `posterior_df(q)` | the draws of a `quap` result |
   | `fit_summary(fit, [:a, :b])` | `stansummary` rows for those variables (`:b` selects `b[1]`, `b[2]`, …) |
-  | `summary_value(ms, :a, :mean)` | one statistic for one parameter from a `fit_summary`/`model_summary` table |
   | `distr(q)` | `Normal` (one parameter) or `MvNormal` from a `quap` result |
   | `stanc_warnings(m)` | stanc's warnings for a model in pedantic mode (CmdStan.jl does not show them) |
-  | `notebook_layout(; left, right)` | the page-width `<style>` cell |
+  | `draws_matrix(fit, name)` | the draws of one variable element as an iterations × chains matrix |
+  | `sbc_run(model, generate, S; vars, M, ntasks, ...)` | fits simulated datasets and collects the ranks of the true values |
 
-* Re-exported: CmdStan.jl, CSV, DataFrames, Distributions, StatsBase, Statistics, Random, LinearAlgebra,
-  NamedArrays, KernelDensity and LaTeXStrings.
-
-Through a package extension, once Makie (or CairoMakie) is loaded:
-`trankplot`, `plot_chains`, `pairplot`, `plot_model_coef` (also for a vector of `StanResult`s), `sbc_plot` (rank histograms or ECDF differences of an `sbc_run` result) and `getellipsepoints`.
+Through the package extension `MakieExt`, once Makie (or CairoMakie) is loaded:
+`trankplot`, `plot_chains`, `pairplot`, `plot_model_coef` (also for a vector of `StanResult`s, with CmdStan.jl loaded), `sbc_plot` (rank histograms or ECDF differences of an `sbc_run` result) and `getellipsepoints`.
 
 ## Usage
 
 ```julia
 using CairoMakie
-using BayesianWorkflowCmdStanPlutoSupport     # also loads CmdStan.jl
+using CmdStan
+using BayesianWorkflowCmdStanPlutoSupport
 
 m = StanModel("normal", "
 data { int N; vector[N] y; }

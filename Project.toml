@@ -1,12 +1,11 @@
 name = "BayesianWorkflowCmdStanPlutoSupport"
 uuid = "c74c656e-68d2-4dc9-aa87-3a44e1ce6f05"
 authors = ["Rob J Goedman <goedman@icloud.com>"]
-version = "0.1.0"
+version = "0.2.0"
 
 [deps]
 CSV = "336ed68f-0bac-5ca0-87d4-7b16caf5d00b"
 CategoricalArrays = "324d7699-5711-5eae-9e2f-1d82baa6b597"
-CmdStan = "593b3428-ca2f-500c-ae53-031589ec8ddd"
 DataFrames = "a93c6f00-e57d-5684-b7b6-d8193f3e46c0"
 Distributions = "31c24e10-a181-5473-b8eb-7969acd0382f"
 DocStringExtensions = "ffbed154-4ef7-542d-bbb7-c09d3a79fcae"
@@ -22,9 +21,11 @@ StatsBase = "2913bbd2-ae8a-5f71-8c99-4fb6c76f3a91"
 StatsFuns = "4c63d2b9-4356-54db-8cca-17b64c39e42c"
 
 [weakdeps]
+CmdStan = "593b3428-ca2f-500c-ae53-031589ec8ddd"
 Makie = "ee78f7c6-11fb-53f2-987a-cfe4a2b5a57a"
 
 [extensions]
+CmdStanExt = "CmdStan"
 MakieExt = "Makie"
 
 [compat]
@@ -50,9 +51,10 @@ Test = "1"
 julia = "1.11"
 
 [extras]
+CmdStan = "593b3428-ca2f-500c-ae53-031589ec8ddd"
 CairoMakie = "13f3f980-e62b-5c42-98c6-ff1f3baf88f0"
 Makie = "ee78f7c6-11fb-53f2-987a-cfe4a2b5a57a"
 Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
 
 [targets]
-test = ["CairoMakie", "Makie", "Test"]
+test = ["CairoMakie", "CmdStan", "Makie", "Test"]

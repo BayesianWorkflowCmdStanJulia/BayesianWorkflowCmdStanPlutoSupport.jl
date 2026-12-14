@@ -4,11 +4,13 @@
 Support functions and datasets for the BayesianWorkflowCmdStanPluto notebooks
 (Bayesian Workflow, using Stan through CmdStan.jl and Pluto).
 
-It re-exports CmdStan.jl and adds the code the notebooks share on top of it
-(`posterior_df`, `fit_summary`, `distr`, `notebook_layout`), interval and
-summary helpers, PSIS-LOO / WAIC, convergence diagnostics and simulation-based
-calibration checking. Plotting functions live in a package
-extension and become available once Makie or CairoMakie is loaded.
+Load CmdStan.jl as well (`using CmdStan`) for the functions on CmdStan.jl
+results (`posterior_df`, `fit_summary`, `distr`, `stanc_warnings`, `sbc_run`,
+`draws_matrix(fit, name)`): they live in the package extension `CmdStanExt`.
+It also has interval and summary helpers, PSIS-LOO / WAIC, convergence
+diagnostics and simulation-based calibration checking. Plotting functions live
+in the package extension `MakieExt` and become available once Makie or
+CairoMakie is loaded.
 """
 module BayesianWorkflowCmdStanPlutoSupport
 
@@ -17,7 +19,6 @@ using Reexport
 @reexport using CSV, DataFrames, Distributions
 @reexport using StatsBase, Statistics, Random, LinearAlgebra
 @reexport using NamedArrays, KernelDensity, LaTeXStrings
-@reexport using CmdStan
 
 using PSIS: PSIS
 using StatsFuns: logistic, logsumexp
@@ -64,9 +65,8 @@ include("loo/sample_dataframe.jl")
 include("diagnostics/posterior.jl")
 include("diagnostics/sbc.jl")
 
-# Shared notebook code on top of CmdStan.jl
+# Functions on CmdStan.jl results (stubs; methods in ext/CmdStanExt.jl)
 include("stan/results.jl")
-include("stan/stanc.jl")
 include("notebook/layout.jl")
 
 # Internal utilities for the plotting extension
@@ -75,7 +75,6 @@ include("utilities/rank_vector.jl")
 
 # Function stubs filled in by the Makie extension
 include("plotting/stubs.jl")
-include("stan/plotting.jl")
 
 export
     default_figure_resolution,
