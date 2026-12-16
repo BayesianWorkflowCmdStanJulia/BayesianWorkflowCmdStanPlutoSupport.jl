@@ -39,8 +39,8 @@ After `using BayesianWorkflowCmdStanPlutoSupport`:
   (`model_summary`, `hpdi`, `link`, `simulate`, …), PSIS-LOO and model comparison,
   convergence diagnostics, SBC ranks and bands, and the plots (with Makie or CairoMakie
   loaded). Its README lists them.
-* **CmdStan.jl**, re-exported (since v0.3.0 this package loads it again). That makes
-  BayesianWorkflow.jl's CmdStan extension available:
+* **CmdStan.jl**, re-exported. That makes BayesianWorkflow.jl's CmdStan extension
+  available:
 
   | Function | Does |
   |---|---|
@@ -56,8 +56,8 @@ After `using BayesianWorkflowCmdStanPlutoSupport`:
   simulated datasets with a `StanModel` and collects the ranks of the true values, for
   `sbc_gamma`, `sbc_ecdf_band` and `sbc_plot`.
 
-Up to v0.2.0 this package carried its own copies of the datasets and the shared
-functions. `PI`, `lin`, `logprob`, `estimparam`, `meanlowerupper`, `scale!`,
+v0.1.0, the first registered version, carried its own copies of the datasets and the
+shared functions. `PI`, `lin`, `logprob`, `estimparam`, `meanlowerupper`, `scale!`,
 `summary_value`, `pairplot`, `plot_model_coef` and `getellipsepoints`, which no notebook
 used, are gone.
 
