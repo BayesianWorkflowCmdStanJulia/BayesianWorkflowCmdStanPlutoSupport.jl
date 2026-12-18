@@ -1,0 +1,9 @@
+[deps]
+BayesianWorkflowCmdStanPlutoSupport = "c74c656e-68d2-4dc9-aa87-3a44e1ce6f05"
+Documenter = "e30172f5-a6a5-5a46-863b-614d45cd2de4"
+
+[sources]
+BayesianWorkflowCmdStanPlutoSupport = {path = ".."}
+
+[compat]
+Documenter = "1"
