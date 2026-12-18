@@ -2,27 +2,26 @@
 
 [![CI](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflowCmdStanPlutoSupport.jl/actions/workflows/CI.yml/badge.svg)](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflowCmdStanPlutoSupport.jl/actions/workflows/CI.yml)
 [![Coverage](https://codecov.io/gh/BayesianWorkflowCmdStanJulia/BayesianWorkflowCmdStanPlutoSupport.jl/branch/main/graph/badge.svg)](https://codecov.io/gh/BayesianWorkflowCmdStanJulia/BayesianWorkflowCmdStanPlutoSupport.jl)
+[![Docs dev](https://img.shields.io/badge/docs-dev-blue.svg)](https://bayesianworkflowcmdstanjulia.github.io/BayesianWorkflowCmdStanPlutoSupport.jl/dev/)
 
-The package the [BayesianWorkflowCmdStanPluto.jl](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflowCmdStanPluto.jl) notebooks load,
-which work through *Bayesian Workflow* using Stan (through
-[CmdStan.jl](https://github.com/StanJulia/CmdStan.jl) v7) and Pluto.
+The support package of the [BayesianWorkflowCmdStanPluto.jl](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflowCmdStanPluto.jl) notebooks, which work through *Bayesian Workflow* (Gelman, Vehtari, McElreath et al.) with Stan, through [CmdStan.jl](https://github.com/StanJulia/CmdStan.jl) v7, and [Pluto](https://plutojl.org). It re-exports [BayesianWorkflow.jl](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflow.jl), the shared base of the three notebook projects (the datasets, via `bw_datadir`, summaries, convergence diagnostics, PSIS-LOO, simulation-based calibration and the plots), and CmdStan.jl. Its own function is `sbc_run`, simulation-based calibration checking of a `StanModel`.
 
-It re-exports [BayesianWorkflow.jl](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflow.jl),
-which holds the datasets and the functions the three Bayesian Workflow projects share, and
-CmdStan.jl. Its own function is `sbc_run`. One `using BayesianWorkflowCmdStanPlutoSupport`
-gives a notebook everything it needs, with the right versions.
+## Usage
 
-The overview of all Bayesian Workflow projects is in [BayesianWorkflow.jl](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflow.jl).
+To work through the book, use the [BayesianWorkflowCmdStanPluto.jl](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflowCmdStanPluto.jl) notebooks: their project depends on this package, and each notebook loads it with one `using` line. Until all packages are registered, the project expects this package and BayesianWorkflow.jl in folders next to its own; [Running the notebooks](https://bayesianworkflowcmdstanjulia.github.io/BayesianWorkflow.jl/dev/#Running-the-notebooks) shows the steps.
 
-## Installation
+The [BayesianWorkflow.jl documentation](https://bayesianworkflowcmdstanjulia.github.io/BayesianWorkflow.jl/dev/) describes the three notebook projects and how the packages fit together.
+
+## Installation (for updates or maintenance)
+
+Add the package yourself only to work on it, or to use its functions outside the notebooks:
 
 ```julia
 julia> using Pkg
 julia> Pkg.add("BayesianWorkflowCmdStanPlutoSupport")
 ```
 
-Until BayesianWorkflow.jl is registered, this package finds it through `[sources]` at
-`../BayesianWorkflow`: clone both into `~/.julia/dev`, next to each other:
+This installs the latest registered version. The `main` branch finds BayesianWorkflow.jl through `[sources]` at `../BayesianWorkflow`, so to work on it, clone both next to each other:
 
 ```
 $ cd ~/.julia/dev
@@ -30,63 +29,20 @@ $ git clone https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflow.jl.
 $ git clone https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflowCmdStanPlutoSupport.jl.git BayesianWorkflowCmdStanPlutoSupport
 ```
 
-This package needs Julia 1.11 or later. Sampling also needs a CmdStan installation (≥ 2.40); see the CmdStan.jl README.
+Julia 1.11 or later. Sampling also needs a [CmdStan](https://mc-stan.org/docs/cmdstan-guide/installation.html) installation (≥ 2.40), with the environment variable `CMDSTAN` set to its folder; see the CmdStan.jl README.
 
-## Contents
+## Documentation
 
-After `using BayesianWorkflowCmdStanPlutoSupport`:
+The [documentation](https://bayesianworkflowcmdstanjulia.github.io/BayesianWorkflowCmdStanPlutoSupport.jl/dev/) has:
 
-* **Everything BayesianWorkflow.jl exports**: the datasets (`bw_datadir`), summaries
-  (`model_summary`, `hpdi`, `link`, `simulate`, …), PSIS-LOO and model comparison,
-  convergence diagnostics, SBC ranks and bands, and the plots (with Makie or CairoMakie
-  loaded). Its README lists them.
-* **CmdStan.jl**, re-exported. That makes BayesianWorkflow.jl's CmdStan extension
-  available:
+* [Contents](https://bayesianworkflowcmdstanjulia.github.io/BayesianWorkflowCmdStanPlutoSupport.jl/dev/contents/): the functions for CmdStan.jl results, and `sbc_run`;
+* [Example](https://bayesianworkflowcmdstanjulia.github.io/BayesianWorkflowCmdStanPlutoSupport.jl/dev/example/): a normal model with CmdStan.jl;
+* [Functions](https://bayesianworkflowcmdstanjulia.github.io/BayesianWorkflowCmdStanPlutoSupport.jl/dev/functions/): the reference of the package's functions.
 
-  | Function | Does |
-  |---|---|
-  | `posterior_df(fit)` | draws as a DataFrame, one column per variable element, no `chain`/`draw`/`__` columns; chains that stopped early are left out, with a warning |
-  | `posterior_df(q)` | the draws of a `quap` result |
-  | `fit_summary(fit, [:a, :b])` | `stansummary` rows for those variables (`:b` selects `b[1]`, `b[2]`, …) |
-  | `distr(q)` | `Normal` (one parameter) or `MvNormal` from a `quap` result |
-  | `stanc_warnings(m)` | stanc's warnings for a model in pedantic mode (CmdStan.jl does not show them) |
-  | `draws_matrix(fit, name)` | the draws of one variable element as an iterations × chains matrix |
-  | `loglik(fit)` | the pointwise log likelihood from the `log_lik` columns |
+## License
 
-* **`sbc_run(model, generate, S; vars, M, sampler, ntasks, cleanup, ...)`**: fits `S`
-  simulated datasets with a `StanModel` and collects the ranks of the true values, for
-  `sbc_gamma`, `sbc_ecdf_band` and `sbc_plot`.
+The code in this package is released under the [MIT License](LICENSE.md). The datasets come with BayesianWorkflow.jl and remain under the terms of their original sources.
 
-v0.1.0, the first registered version, carried its own copies of the datasets and the
-shared functions. `PI`, `lin`, `logprob`, `estimparam`, `meanlowerupper`, `scale!`,
-`summary_value`, `pairplot`, `plot_model_coef` and `getellipsepoints`, which no notebook
-used, are gone.
+## Questions and issues
 
-## Usage
-
-```julia
-using CairoMakie
-using BayesianWorkflowCmdStanPlutoSupport     # also loads CmdStan.jl
-
-m = StanModel("normal", "
-data { int N; vector[N] y; }
-parameters { real mu; real<lower=0> sigma; }
-model {
-    mu ~ normal(0, 10);
-    sigma ~ exponential(1);
-    y ~ normal(mu, sigma);
-}")
-
-fit = stan(m, Sample(); data = (N = 100, y = randn(100) .+ 3))
-fit_summary(fit, [:mu, :sigma])
-
-post = posterior_df(fit)
-hpdi(post.mu)
-trankplot(post, "mu")
-```
-
-## Issues, comments and questions
-
-Please file issues, comments and questions
-[here](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflowCmdStanPlutoSupport.jl/issues).
-Pull requests are also welcome.
+Please open an [issue](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflowCmdStanPlutoSupport.jl/issues) for problems or questions. Pull requests are welcome.
