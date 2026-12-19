@@ -1,6 +1,6 @@
 # TagBot: after a version is registered in General, tags it (v0.1.0, …) and makes a
 # GitHub release. As in CmdStan.jl: TagBot's example.yml (v1.26.2) with its own
-# permissions (the repository's default workflow token is read-only) and no deploy key.
+# permissions (the repository's default workflow token is read-only).
 name: TagBot
 on:
   issue_comment:
