@@ -8,9 +8,6 @@ BayesianWorkflow = "bd9a4cb3-149d-48ee-ab9f-57a73e94e161"
 CmdStan = "593b3428-ca2f-500c-ae53-031589ec8ddd"
 Reexport = "189a3867-3050-52da-a836-e630ba90ab69"
 
-[sources]
-BayesianWorkflow = {path = "../BayesianWorkflow"}
-
 [compat]
 BayesianWorkflow = "0.1"
 CmdStan = "7"

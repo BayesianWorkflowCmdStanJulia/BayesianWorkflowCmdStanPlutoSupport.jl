@@ -8,7 +8,7 @@ The support package of the [BayesianWorkflowCmdStanPluto.jl](https://github.com/
 
 ## Usage
 
-To work through the book, use the [BayesianWorkflowCmdStanPluto.jl](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflowCmdStanPluto.jl) notebooks: their project depends on this package, and each notebook loads it with one `using` line. Until all packages are registered, the project expects this package and BayesianWorkflow.jl in folders next to its own; [Running the notebooks](https://bayesianworkflowcmdstanjulia.github.io/BayesianWorkflow.jl/dev/#Running-the-notebooks) shows the steps.
+To work through the book, use the [BayesianWorkflowCmdStanPluto.jl](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflowCmdStanPluto.jl) notebooks: their project depends on this package, and each notebook loads it with one `using` line. Until the support packages are registered, the project expects this package in a folder next to its own; [Running the notebooks](https://bayesianworkflowcmdstanjulia.github.io/BayesianWorkflow.jl/dev/#Running-the-notebooks) shows the steps.
 
 The [BayesianWorkflow.jl documentation](https://bayesianworkflowcmdstanjulia.github.io/BayesianWorkflow.jl/dev/) describes the three notebook projects and how the packages fit together.
 
@@ -21,13 +21,16 @@ julia> using Pkg
 julia> Pkg.add("BayesianWorkflowCmdStanPlutoSupport")
 ```
 
-This installs the latest registered version. The `main` branch finds BayesianWorkflow.jl through `[sources]` at `../BayesianWorkflow`, so to work on it, clone both next to each other:
+This installs the latest registered version. To work on the package, clone it:
 
 ```
 $ cd ~/.julia/dev
-$ git clone https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflow.jl.git BayesianWorkflow
 $ git clone https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflowCmdStanPlutoSupport.jl.git BayesianWorkflowCmdStanPlutoSupport
+$ cd BayesianWorkflowCmdStanPlutoSupport
+$ julia --project=. -e 'using Pkg; Pkg.instantiate()'
 ```
+
+This installs BayesianWorkflow.jl from the registry. To change both packages together, clone BayesianWorkflow.jl as well and run `Pkg.develop(path = "../BayesianWorkflow")` in the package's environment.
 
 Julia 1.11 or later. Sampling also needs a [CmdStan](https://mc-stan.org/docs/cmdstan-guide/installation.html) installation (≥ 2.40), with the environment variable `CMDSTAN` set to its folder; see the CmdStan.jl README.
 
