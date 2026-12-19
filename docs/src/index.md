@@ -4,7 +4,7 @@ The support package of the [BayesianWorkflowCmdStanPluto.jl](https://github.com/
 
 ## Usage
 
-To work through the book, use the [BayesianWorkflowCmdStanPluto.jl](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflowCmdStanPluto.jl) notebooks: their project depends on this package, and each notebook loads it with one `using` line. Until the support packages are registered, the project expects this package in a folder next to its own; [Running the notebooks](https://bayesianworkflowcmdstanjulia.github.io/BayesianWorkflow.jl/dev/#Running-the-notebooks) shows the steps.
+To work through the book, use the [BayesianWorkflowCmdStanPluto.jl](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflowCmdStanPluto.jl) notebooks: their project depends on this package, and each notebook loads it with one `using` line. The project installs this package from the registry; [its README](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflowCmdStanPluto.jl#usage) shows the steps.
 
 The [BayesianWorkflow.jl documentation](https://bayesianworkflowcmdstanjulia.github.io/BayesianWorkflow.jl/dev/) describes the three notebook projects and how the packages fit together.
 
